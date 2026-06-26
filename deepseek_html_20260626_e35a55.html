@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌈 Patrick Cedeño · queer & proud portfolio</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fcf9fe;
+      color: #1e1a2b;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ---- RAINBOW EXPLOSION ---- */
+    .rainbow-text {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6, #e74c8b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 300% 300%;
+      animation: prismFlow 8s ease-in-out infinite alternate;
+    }
+
+    .rainbow-border {
+      border-image: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+      border-width: 3px;
+      border-style: solid;
+    }
+
+    .rainbow-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .rainbow-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6, #e74c8b);
+      background-size: 300% 100%;
+      border-radius: 6px;
+      animation: prismFlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes prismFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .rainbow-bg-pulse {
+      background: linear-gradient(145deg, #fff5f7, #f5f0ff, #f0faff, #fafff0, #fff0f5);
+      background-size: 400% 400%;
+      animation: softRainbow 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes softRainbow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .pride-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .glow-pulse {
+      animation: glowPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% { filter: drop-shadow(0 0 5px rgba(255, 59, 59, 0.3)); }
+      100% { filter: drop-shadow(0 0 20px rgba(155, 89, 182, 0.6)); }
+    }
+
+    /* ---- HEADER ---- */
+    header {
+      padding: 1.5rem 0 1rem;
+      border-bottom: 2px solid;
+      border-image: linear-gradient(90deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      margin-right: 0.2rem;
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: prismFlow 4s ease-in-out infinite alternate;
+    }
+
+    .logo .full-name {
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 300% 300%;
+      animation: prismFlow 6s ease-in-out infinite alternate;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2d263b;
+      transition: 0.3s;
+      font-size: 1rem;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 0.3rem;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #ff8c00;
+      color: #b73d7a;
+      transform: scale(1.05);
+    }
+
+    .highlight-btn {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      background-size: 300% 300%;
+      animation: prismFlow 6s ease-in-out infinite alternate;
+      color: white !important;
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      border-bottom: none !important;
+      transition: 0.3s;
+      font-weight: 700;
+      -webkit-text-fill-color: white;
+      box-shadow: 0 4px 15px rgba(255, 59, 59, 0.3);
+    }
+
+    .highlight-btn:hover {
+      transform: scale(1.08) rotate(-1deg);
+      box-shadow: 0 8px 30px -4px rgba(255, 59, 59, 0.6);
+      filter: brightness(1.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---- HERO - GAYEST EVER ---- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 3.5rem 0 4.5rem;
+      gap: 2.5rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '🌈🏳️‍🌈🌈🏳️‍🌈🌈';
+      position: absolute;
+      top: -10px;
+      left: -20px;
+      font-size: 4rem;
+      opacity: 0.08;
+      white-space: nowrap;
+      transform: rotate(-8deg);
+      pointer-events: none;
+      letter-spacing: 20px;
+    }
+
+    .hero-content {
+      flex: 1 1 45%;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255, 59, 59, 0.15), rgba(155, 89, 182, 0.15));
+      color: #b73d7a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.2rem;
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+      animation: prismFlow 4s ease-in-out infinite alternate;
+    }
+
+    .hero-badge i {
+      color: #ff8c00;
+      margin-right: 8px;
+    }
+
+    .hero-content .sub-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #2d1b3a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-content .sub-name i {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 1.8rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 .rainbow-text {
+      display: inline-block;
+      font-size: 4.2rem;
+    }
+
+    .hero-content .tagline-gay {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #b73d7a;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-content .tagline-gay i {
+      color: #ff3b3b;
+      animation: glowPulse 2s ease-in-out infinite alternate;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #3e354b;
+      max-width: 500px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      background-size: 300% 300%;
+      animation: prismFlow 6s ease-in-out infinite alternate;
+      color: white;
+      border: none;
+      padding: 1rem 2.6rem;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      -webkit-text-fill-color: white;
+      box-shadow: 0 8px 25px -8px rgba(255, 59, 59, 0.4);
+    }
+
+    .btn-primary i {
+      font-size: 1.2rem;
+      -webkit-text-fill-color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 20px 40px -10px rgba(255, 59, 59, 0.6);
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 3px solid;
+      border-image: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+      padding: 1rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 700;
+      color: #2d263b;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 12px 30px -10px rgba(255, 140, 0, 0.3);
+      background: rgba(255, 215, 0, 0.05);
+    }
+
+    .hero-image {
+      flex: 1 1 40%;
+      background: linear-gradient(145deg, #fcf0f5, #f0e8fc);
+      border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%;
+      padding: 1.8rem 1.8rem 0.5rem 1.8rem;
+      min-width: 240px;
+      text-align: center;
+      box-shadow: 0 30px 50px -20px rgba(155, 89, 182, 0.3);
+      transition: 0.3s;
+      border: 3px solid transparent;
+      border-image: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+      animation: float 7s ease-in-out infinite;
+      position: relative;
+    }
+
+    .hero-image::after {
+      content: '🏳️‍🌈';
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      font-size: 3rem;
+      opacity: 0.3;
+      transform: rotate(15deg);
+    }
+
+    .hero-image svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.05));
+      border-radius: 20px;
+    }
+
+    .hero-image-caption {
+      font-weight: 800;
+      color: #3a2b44;
+      margin-top: 0.8rem;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-image-caption i {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0.3rem;
+    }
+
+    /* ---- SECTION TITLES ---- */
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin: 3.5rem 0 1.5rem;
+      display: inline-block;
+    }
+
+    .section-title .rainbow-underline {
+      display: inline-block;
+    }
+
+    .section-sub {
+      color: #564a63;
+      margin-bottom: 2.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .section-sub i {
+      color: #ff3b3b;
+      margin: 0 4px;
+    }
+
+    /* ---- WORK GRID ---- */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .work-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem 2rem;
+      box-shadow: 0 12px 30px -8px rgba(0,0,0,0.04);
+      transition: 0.3s ease;
+      border: 2px solid rgba(0,0,0,0.02);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card::before {
+      content: '🌈';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 4rem;
+      opacity: 0.06;
+      transform: rotate(20deg);
+    }
+
+    .work-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,59,59,0.05), rgba(255,140,0,0.05), rgba(255,215,0,0.05), rgba(46,204,113,0.05), rgba(52,152,219,0.05), rgba(155,89,182,0.05));
+      opacity: 0;
+      transition: 0.5s;
+      border-radius: 28px;
+    }
+
+    .work-card:hover::after {
+      opacity: 1;
+    }
+
+    .work-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 28px 50px -16px rgba(183, 61, 122, 0.25);
+      border-color: rgba(255, 140, 0, 0.2);
+    }
+
+    .work-icon {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 300% 300%;
+      animation: prismFlow 6s ease-in-out infinite alternate;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      margin: 0 auto 1.2rem;
+      background-color: #f6edfa;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .work-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .work-card .tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff0e0, #f5ecff);
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #5d3f63;
+      margin: 0.6rem 0 0.8rem;
+      border: 1px solid rgba(255, 140, 0, 0.15);
+    }
+
+    .work-card p {
+      color: #4b4057;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---- ABOUT - GAY PRIDE ---- */
+    .about-block {
+      background: #ffffffd9;
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 3rem 3.5rem;
+      margin: 3rem 0 4rem;
+      border: 3px solid transparent;
+      border-image: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+      box-shadow: 0 12px 40px -8px rgba(155, 89, 182, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-block::before {
+      content: '🏳️‍🌈🏳️‍🌈🏳️‍🌈';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      font-size: 6rem;
+      opacity: 0.04;
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .about-block i {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 1.8rem;
+      margin-right: 0.6rem;
+    }
+
+    .about-block h2 {
+      display: flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-block p {
+      font-size: 1.15rem;
+      color: #352f40;
+      max-width: 750px;
+      line-height: 1.8;
+    }
+
+    .about-block .signature {
+      margin-top: 2rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #1e1a2b;
+    }
+
+    .about-block .signature span {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 300% 300%;
+      animation: prismFlow 6s ease-in-out infinite alternate;
+    }
+
+    .pride-flag-bar {
+      display: flex;
+      height: 8px;
+      width: 100%;
+      margin: 1.5rem 0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .pride-flag-bar span {
+      flex: 1;
+      height: 100%;
+    }
+
+    .pride-flag-bar span:nth-child(1) { background: #ff3b3b; }
+    .pride-flag-bar span:nth-child(2) { background: #ff8c00; }
+    .pride-flag-bar span:nth-child(3) { background: #ffd700; }
+    .pride-flag-bar span:nth-child(4) { background: #2ecc71; }
+    .pride-flag-bar span:nth-child(5) { background: #3498db; }
+    .pride-flag-bar span:nth-child(6) { background: #9b59b6; }
+
+    /* ---- CONTACT ---- */
+    .contact-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 3rem;
+      border-top: 3px solid;
+      border-image: linear-gradient(90deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+      margin-top: 2rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 1.8rem;
+    }
+
+    .social-links a {
+      color: #3e354b;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #ff8c00;
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    .contact-email {
+      font-weight: 700;
+      background: #f1eaf5;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      border: 2px solid transparent;
+      border-image: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6) 1;
+      border-image-slice: 1;
+    }
+
+    .contact-email i {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #74687e;
+      font-size: 1rem;
+      padding: 2rem 0 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.03);
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-note i {
+      background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glowPulse 2s ease-in-out infinite alternate;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 700px) {
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+      .hero-content h1 .rainbow-text {
+        font-size: 3rem;
+      }
+      .hero-image {
+        flex: 1 1 100%;
+      }
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+      .about-block {
+        padding: 2rem 1.5rem;
+      }
+      .contact-section {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons .btn-primary, .hero-buttons .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrapper">
+    <div class="logo">
+      <i class="fas fa-rainbow"></i> <span class="full-name">Patrick Cedeño</span>
+    </div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="highlight-btn"><i class="fas fa-paper-plane" style="margin-right: 6px; -webkit-text-fill-color: white;"></i> Let's talk</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO - GAYEST EVER -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-rainbow"></i> 🏳️‍🌈 proud · queer · non-binary · fabulous 🏳️‍🌈</div>
+      <div class="sub-name">
+        <i class="fas fa-star"></i> Patrick Cedeño <i class="fas fa-star"></i>
+      </div>
+      <h1>
+        <span class="rainbow-text">designs with</span> <br>soul, colour & <span class="rainbow-text">PRIDE</span>
+      </h1>
+      <div class="tagline-gay">
+        <i class="fas fa-heart"></i> gay AF · unapologetically queer <i class="fas fa-heart"></i>
+      </div>
+      <p>
+        Multidisciplinary creative · visual identity, art direction, 
+        and digital storytelling. Based in Berlin, working worldwide. 
+        <strong>#QueerExcellence</strong>
+      </p>
+      <div class="hero-buttons">
+        <a href="#work" class="btn-primary"><i class="fas fa-arrow-right"></i> See my gay work</a>
+        <a href="#contact" class="btn-outline"><i class="fas fa-rainbow" style="color: #ff3b3b;"></i> Connect with me</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <svg width="240" height="240" viewBox="0 0 200 200" style="width:100%; height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff3b3b" />
+            <stop offset="20%" stop-color="#ff8c00" />
+            <stop offset="40%" stop-color="#ffd700" />
+            <stop offset="60%" stop-color="#2ecc71" />
+            <stop offset="80%" stop-color="#3498db" />
+            <stop offset="100%" stop-color="#9b59b6" />
+          </linearGradient>
+          <linearGradient id="rainbowGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e74c8b" />
+            <stop offset="25%" stop-color="#ff8c00" />
+            <stop offset="50%" stop-color="#ffd700" />
+            <stop offset="75%" stop-color="#2ecc71" />
+            <stop offset="100%" stop-color="#3498db" />
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="80" r="50" fill="#f2e1f7" />
+        <circle cx="80" cy="70" r="10" fill="#3a2b44" />
+        <circle cx="120" cy="70" r="10" fill="#3a2b44" />
+        <circle cx="100" cy="95" r="14" fill="#3a2b44" />
+        <circle cx="90" cy="90" r="4" fill="white" />
+        <circle cx="110" cy="90" r="4" fill="white" />
+        <path d="M85 120 Q100 135, 115 120" stroke="url(#rainbowGrad)" stroke-width="6" stroke-linecap="round" fill="none" />
+        <rect x="55" y="145" width="90" height="35" rx="18" fill="url(#rainbowGrad2)" />
+        <circle cx="100" cy="150" r="12" fill="#faf8fc" />
+        <circle cx="70" cy="152" r="6" fill="#faf8fc" />
+        <circle cx="130" cy="152" r="6" fill="#faf8fc" />
+        <path d="M10 180 L190 180" stroke="url(#rainbowGrad)" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+        <text x="8" y="190" font-family="Inter, sans-serif" font-size="11" fill="#1e1a2b" font-weight="900">🌈 Patrick Cedeño 🏳️‍🌈</text>
+      </svg>
+      <div class="hero-image-caption">
+        <i class="fas fa-rainbow"></i> Patrick · they/them · queer & proud <i class="fas fa-rainbow"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK SECTION -->
+  <div id="work">
+    <h2 class="section-title"><span class="rainbow-underline">🌈 gay projects 🌈</span></h2>
+    <div class="section-sub">Design & direction with a queer gaze — bold, honest, <i class="fas fa-heart"></i> celebratory.</div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-icon"><i class="fas fa-palette"></i></div>
+        <h3>Neon Glow</h3>
+        <span class="tag">identity</span>
+        <p>Visual identity for a queer nightlife collective, blending neon and nostalgia.</p>
+      </div>
+      <div class="work-card">
+        <div class="work-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>Blush</h3>
+        <span class="tag">digital</span>
+        <p>App design & art direction for a community-driven wellness platform.</p>
+      </div>
+      <div class="work-card">
+        <div class="work-icon"><i class="fas fa-print"></i></div>
+        <h3>Zine 001</h3>
+        <span class="tag">editorial</span>
+        <p>Limited edition print zine featuring LGBTQ+ artists and writers from across Europe.</p>
+      </div>
+      <div class="work-card">
+        <div class="work-icon"><i class="fas fa-video"></i></div>
+        <h3>Pride Motion</h3>
+        <span class="tag">motion</span>
+        <p>Title sequence & motion graphics for a documentary series on queer history.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT - GAY PRIDE -->
+  <div id="about" class="about-block">
+    <h2><i class="fas fa-quote-left"></i> About Patrick Cedeño · <span class="rainbow-text">proudly gay</span></h2>
+    <div class="pride-flag-bar">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p>
+      <strong>🏳️‍🌈 I believe design is a tool for visibility and liberation.</strong> My work is rooted in queer joy, 
+      identity, and the belief that every project should tell a story that 
+      matters. With 10+ years of experience across branding, digital, and 
+      art direction, I partner with purpose-driven organisations and 
+      creatives to shape bold, inclusive narratives.
+      <br><br>
+      <strong>Patrick Cedeño</strong> (they/them) is a queer, non-binary 
+      creative director and designer. Their work has been featured in 
+      <em>It’s Nice That</em>, <em>Creative Review</em>, and <em>Eye on Design</em>. 
+      <strong>#GayAF #QueerExcellence #Pride</strong>
+    </p>
+    <div class="signature">
+      <span>Patrick Cedeño · <i class="fas fa-rainbow" style="-webkit-text-fill-color: transparent; background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6); -webkit-background-clip: text; background-clip: text;"></i>  they/them · 🏳️‍🌈</span>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-section">
+    <div>
+      <h3 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 0.3rem;">🌈 Let's create something gay & glorious 🌈</h3>
+      <div class="contact-email">
+        <i class="fas fa-envelope"></i> patrick@cedeno.studio
+      </div>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Behance"><i class="fab fa-behance"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-rainbow"></i> proudly queer · gay as hell · designed with love <i class="fas fa-heart" style="-webkit-text-fill-color: transparent; background: linear-gradient(135deg, #ff3b3b, #ff8c00, #ffd700, #2ecc71, #3498db, #9b59b6); -webkit-background-clip: text; background-clip: text;"></i> · Patrick Cedeño · 🏳️‍🌈
+  </div>
+</main>
+
+<!-- smooth scroll -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === "#") return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
